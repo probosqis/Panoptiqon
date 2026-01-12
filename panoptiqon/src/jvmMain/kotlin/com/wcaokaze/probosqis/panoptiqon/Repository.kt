@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 wcaokaze
+ * Copyright 2025-2026 wcaokaze
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,7 +16,7 @@
 
 package com.wcaokaze.probosqis.panoptiqon
 
-class Repository<K, T>(
+actual class Repository<K, T>(
    @get:JvmName("getNativeRepositoryAddress")
    internal val nativeRepositoryAddress: Long,
    private val vtableAddress: Long
@@ -26,7 +26,7 @@ class Repository<K, T>(
       vtableAddress: Long
    )
 
-   fun load(key: K): WritableCache<T> {
+   actual fun load(key: K): WritableCache<T> {
       return load(key, nativeRepositoryAddress, vtableAddress)
    }
 
@@ -36,7 +36,7 @@ class Repository<K, T>(
       vtableAddress: Long
    ): WritableCache<T>
 
-   fun save(value: T): WritableCache<T> {
+   actual fun save(value: T): WritableCache<T> {
       return save(value, nativeRepositoryAddress, vtableAddress)
    }
 
